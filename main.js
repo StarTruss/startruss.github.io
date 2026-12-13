@@ -1,5 +1,8 @@
 'use strict';
 
+const english = document.documentElement.lang === 'en';
+const language = document.querySelector('.language');
+const alternate = language.getAttribute('href');
 const mast = document.querySelector('.mast');
 const menu = mast.querySelector('.menu');
 const links = [...mast.querySelectorAll('nav a')];
@@ -63,6 +66,19 @@ function indicateSection() {
     const selected = sections.findIndex(section => section.contains(target));
     index = selected >= 0 && starts[selected] >= line - 22 ? selected : sections.length - 1;
   }
+  // Keep the reader in the same section or individual project across languages.
+  let anchor = sections[index];
+  if (anchor) {
+    const inView = [...anchor.querySelectorAll('.project[id], .evidence[id], .explore > [id]')];
+    const active = inView.find(el => {
+      const rect = el.getBoundingClientRect();
+      return rect.top <= line && rect.bottom > line;
+    });
+    if (active) anchor = active;
+  }
+  const destination = alternate + (anchor ? '#' + anchor.id : '');
+  if (language.getAttribute('href') !== destination) language.setAttribute('href', destination);
+
   links.forEach((link, i) => {
     if (i === index) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
@@ -90,15 +106,15 @@ document.querySelectorAll('.copy').forEach(button => {
   button.addEventListener('click', async () => {
     const source = button.previousElementSibling;
     const value = source.textContent.trim();
-    const label = source.tagName === 'CODE' ? 'DOI' : '邮箱';
+    const label = source.tagName === 'CODE' ? 'DOI' : (english ? 'Email address' : '邮箱');
     try {
       await navigator.clipboard.writeText(value);
-      announce(label + '已复制');
+      announce(english ? label + ' copied' : label + '已复制');
     } catch {
       const selection = getSelection();
       selection.removeAllRanges();
       selection.selectAllChildren(source);
-      announce('已选中' + label + '，请手动复制');
+      announce(english ? label + ' selected. Copy it manually.' : '已选中' + label + '，请手动复制');
     }
   });
 });
@@ -109,7 +125,7 @@ const enlarge = viewer.querySelector('.enlarge');
 function setZoom(on) {
   canvas.classList.toggle('expanded', on);
   enlarge.setAttribute('aria-pressed', String(on));
-  enlarge.textContent = on ? '缩小' : '放大';
+  enlarge.textContent = english ? (on ? 'Zoom out' : 'Zoom in') : (on ? '缩小' : '放大');
   canvas.scrollLeft = on ? (canvas.scrollWidth - canvas.clientWidth) / 2 : 0;
   canvas.scrollTop = on ? (canvas.scrollHeight - canvas.clientHeight) / 2 : 0;
 }
