@@ -1,581 +1,359 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="zh-CN" class="no-js">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>星桁 · Star Truss | 机构工程师</title>
-  <meta name="description" content="星桁（Star Truss）个人主页：空间折展机构设计、多体动力学建模、地面试验修正与状态辨识。" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>夏斌 Bin Xia · 星桁 Star Truss｜航天机构工程师</title>
+  <meta name="description" content="夏斌的个人主页。航天机构工程师，记录展开机构设计、太阳翼测量、动力学仿真和地面试验中的工程问题与验证结果。">
+  <link rel="canonical" href="https://startruss.github.io/">
+  <meta name="theme-color" content="#f3f2ee">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://startruss.github.io/">
+  <meta property="og:site_name" content="星桁 Star Truss">
+  <meta property="og:title" content="夏斌 · 航天机构工程师｜星桁 Star Truss">
+  <meta property="og:description" content="太阳翼如何可靠展开，又能平稳锁定？从机构设计、动力学仿真到地面试验。">
+  <meta property="og:image" content="https://startruss.github.io/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="夏斌的工程主页，配折展太阳翼与根部连杆示意图">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=261213b">
+  <script defer src="main.js?v=261213b"></script>
 </head>
-<body>
-  <!-- Top Sticky Header -->
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="brand" href="#top" aria-label="星桁 Star Truss">
-        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect x="1" y="1" width="30" height="30" stroke="#B5B2A6" stroke-width="1.2" />
-          <path d="M5.5 23.5L13 8.5L20.5 23.5L26.5 11" stroke="#16181D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="13" cy="8.5" r="2.1" fill="#D94E28" />
-          <circle cx="26.5" cy="11" r="2.1" fill="#1E4F9E" />
-        </svg>
-        <span class="brand-cn">星桁</span>
-        <span class="brand-sep">/</span>
-        <span class="brand-en" lang="en">STAR TRUSS</span>
+<body id="top">
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="mast">
+    <div class="shell bar">
+      <a class="brand" href="#top" aria-label="星桁首页">
+        <img src="favicon.svg" width="29" height="29" alt="">
+        <b>星桁</b><span lang="en">STAR TRUSS</span>
       </a>
-
-      <nav class="nav-links" aria-label="页内导航">
-        <a href="#projects"><span class="nav-idx">01</span>项目经历</a>
-        <a href="#focus"><span class="nav-idx">02</span>当前聚焦</a>
-        <a href="#thinking"><span class="nav-idx">03</span>工程思考</a>
-        <a href="#side-quests"><span class="nav-idx">04</span>支线任务</a>
-        <a href="#contact"><span class="nav-idx">05</span>联系</a>
+      <button type="button" class="menu" aria-expanded="false" aria-controls="directory" hidden>目录 <i aria-hidden="true"></i></button>
+      <nav id="directory" aria-label="页面目录">
+        <a href="#featured"><span>01</span>代表项目</a>
+        <a href="#projects"><span>02</span>项目经历</a>
+        <a href="#focus"><span>03</span>当前聚焦</a>
+        <a href="#thinking"><span>04</span>工程思考</a>
+        <a href="#side-quests"><span>05</span>其他探索</a>
+        <a href="#years"><span>06</span>年度记录</a>
+        <a href="#contact"><span>07</span>联系</a>
       </nav>
     </div>
   </header>
 
-  <main class="shell grid-frame" id="top">
-    <!-- =====================================================================
-         HERO: Restrained Bio + Static Isometric Solar Wing Illustration
-         ===================================================================== -->
-    <section class="hero-section" aria-labelledby="hero-title">
-      <div class="hero-grid">
-        <!-- Left Column -->
-        <div class="hero-left">
+  <main id="content" class="shell sheet" tabindex="-1">
+    <div class="hero">
+      <div class="intro">
+        <p class="identity"><b>夏斌</b> <span lang="en">Bin Xia</span> <span class="role">航天机构工程师　/　上海</span></p>
+        <h1 id="hero-title">太阳翼如何可靠展开，<br>又能平稳锁定？</h1>
+        <p class="lead">我做空间展开机构设计，用动力学仿真和地面试验研究展开过程中的同步与冲击。</p>
+        <div class="actions"><a href="#featured">看代表项目 ↓</a><a href="#thinking">工程思考 ↓</a></div>
+      </div>
+      <figure class="drawing">
+        <img src="assets/hero-solar-wing.jpg" width="1344" height="756" fetchpriority="high" alt="四块太阳翼板沿铰链展开，根部连杆连接翼板与支座">
+        <figcaption><span>FIG 01</span>折展太阳翼与根部连杆示意</figcaption>
+      </figure>
+    </div>
+
+    <section id="featured" aria-labelledby="sec-featured">
+      <h2 id="sec-featured"><span>01</span>代表项目</h2>
+      <article class="feature" id="work" aria-labelledby="skeleton-title">
+        <div class="row">
           <div>
-            <div class="eyebrow">
-              <span class="eyebrow-dot" aria-hidden="true"></span>
-              <span>机构工程师 · 上海</span>
+            <h3 id="skeleton-title">展开骨架的同步与锁定冲击</h3>
+            <p>我研究怎样让骨架各处同步撑开遮光薄膜，又让关节在到位时错开锁定，减小冲击。</p>
+            <dl class="results">
+              <div><dt>展开角偏差均方根</dt><dd>↓ 15.90%</dd></div>
+              <div><dt>最大锁定冲击力矩</dt><dd>↓ 8.27%</dd></div>
+            </dl>
+            <p class="note">全尺寸模型仿真 · 与基准方案相比</p>
+            <p>关节转角相差太大，杆件可能相碰。多个关节同时锁定，冲击又会叠加。我参与骨架设计与装配，编写绳轮传力计算程序，再用试验数据校核模型，比较不同的驱动方案。</p>
+          </div>
+          <div class="media">
+            <figure>
+              <a class="zoom" href="assets/skeleton-folded-render.webp" aria-label="放大查看，收拢状态下的展开骨架，标出了四连杆、球铰、压紧释放装置和底座">
+                <img src="assets/skeleton-folded-render.webp" width="1340" height="802" loading="lazy" decoding="async" alt="收拢状态下的展开骨架，标出了四连杆、球铰、压紧释放装置和底座">
+              </a>
+              <figcaption><span>FIG 02</span>遮光薄膜支撑骨架 · 收拢构型</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="row evidence" id="film">
+          <div>
+            <figure>
+              <video width="960" height="540" controls playsinline preload="none" muted poster="assets/deployment-test-6.webp" aria-label="缩比骨架第六次地面展开试验" aria-describedby="deployment-test-6-caption">
+                <source src="assets/deployment-test-6.mp4" type="video/mp4">
+              </video>
+              <figcaption id="deployment-test-6-caption"><span>实拍</span>第 6 次空载展开。各组杆件从收拢位置转动，依次到位。 <a href="assets/deployment-test-6.mp4" aria-label="单独打开缩比骨架第六次地面展开试验视频">单独播放 ↗</a></figcaption>
+            </figure>
+          </div>
+          <div>
+            <h4>地面试验测到了什么？</h4>
+            <p>我用运动捕捉系统记录关节转角。先让骨架空载重复展开，再装上薄膜，对比优化前后的同步性。</p>
+            <p class="measured">1.73° <span>→</span> 1.04°</p>
+            <p class="note">含膜缩比样机 · 地面实测平均角度偏差</p>
+            <p>这组试验验证了同步性的改善。锁定冲击力矩来自仿真，无法单凭角度曲线确认。</p>
+          </div>
+        </div>
+        <div class="row evidence">
+          <div>
+            <h4>最大冲击降了，平均值呢？</h4>
+            <p>仿真中，最剧烈的一次锁定冲击从 263.55 降到 241.76 N·m。把全部主动关节的冲击峰值取平均，反而上升了 1.09%。</p>
+            <p>这个方案的取舍在于压低最危险的峰值，同时接受部分关节冲击略有增加。</p>
+            <p class="note">数据出处 · <cite>《空间铰接杆式串并联机构展开优化与响应辨识研究》</cite>表 4-7、图 4-26</p>
+          </div>
+          <div class="media">
+            <figure>
+              <a class="zoom" href="assets/skeleton-locking-comparison.webp" aria-label="放大查看，两个代表性关节的锁定力矩仿真曲线，优化后冲击峰值和回弹减小">
+                <img src="assets/skeleton-locking-comparison.webp" width="1440" height="489" loading="lazy" decoding="async" alt="两个代表性关节的锁定力矩仿真曲线，优化后冲击峰值和回弹减小">
+              </a>
+              <figcaption><span>FIG 03</span>虚线为基准方案，红线为优化方案。见同步优化论文图 27。</figcaption>
+            </figure>
+          </div>
+        </div>
+        <details id="validation">
+          <summary>从零件到整机，模型怎么验证？</summary>
+          <div class="detail-grid">
+            <div>
+              <h4>零件和部件</h4>
+              <p>先测卷簧和绳轮的特性，再把它们放进四连杆模型。逐段对照实测与仿真的角度和角速度，找出模型从哪里开始偏离。</p>
+              <figure>
+              <video width="960" height="520" controls playsinline preload="none" poster="assets/four-bar-zero-g.webp" aria-label="四连杆零重力展开仿真" aria-describedby="four-bar-zero-g-caption">
+                <source src="assets/four-bar-zero-g.mp4" type="video/mp4">
+              </video>
+              <figcaption id="four-bar-zero-g-caption"><span>仿真</span>四连杆在零重力条件下的展开过程。 <a href="assets/four-bar-zero-g.mp4" aria-label="单独打开四连杆零重力展开仿真视频">单独播放 ↗</a></figcaption>
+            </figure>
+              <figure>
+              <a class="zoom" href="assets/skeleton-linkage-validation.webp" aria-label="放大查看，四个关节的角度、角速度实测值与仿真值对照">
+                <img src="assets/skeleton-linkage-validation.webp" width="1440" height="847" loading="lazy" decoding="async" alt="四个关节的角度、角速度实测值与仿真值对照">
+              </a>
+              <figcaption>转角整体趋势接近，锁定附近的角速度仍有偏差。见绳轮建模论文图 15。</figcaption>
+            </figure>
             </div>
-
-            <h1 class="hero-title" id="hero-title">
-              <span class="hero-title-en" lang="en">STAR TRUSS</span>
-              <span class="hero-title-cn">星桁</span>
-            </h1>
-
-            <p class="hero-bio">
-              2026 年 9 月博士毕业于哈尔滨工业大学航空宇航科学与技术专业，现于上海从事航天机构工程。主要围绕空间折展机构设计、多体动力学建模、地面试验修正与动力学参数辨识开展工作，<strong>致力于成为交付在轨数量最多太阳翼的机构工程师</strong>。
-            </p>
-          </div>
-
-          <div class="hero-index" aria-label="页面内容目录">
-            <a class="hero-index-row" href="#projects">
-              <span class="hero-index-num">01</span>
-              <span>项目经历</span>
-              <span class="hero-index-arrow">↓</span>
-            </a>
-            <a class="hero-index-row" href="#focus">
-              <span class="hero-index-num">02</span>
-              <span>当前聚焦</span>
-              <span class="hero-index-arrow">↓</span>
-            </a>
-            <a class="hero-index-row" href="#thinking">
-              <span class="hero-index-num">03</span>
-              <span>工程思考</span>
-              <span class="hero-index-arrow">↓</span>
-            </a>
-            <a class="hero-index-row" href="#side-quests">
-              <span class="hero-index-num">04</span>
-              <span>支线任务</span>
-              <span class="hero-index-arrow">↓</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Right Column: Static Isometric Engineering Line Art + Envelope Curve -->
-        <div class="hero-right">
-          <div class="hero-iso-pane">
-            <div class="pane-caption-top">
-              <span>FIG 01 — DEPLOYABLE SOLAR WING &amp; LINKAGE</span>
-              <span>ISOMETRIC SCHEMATIC</span>
-            </div>
-            <div class="iso-artwork-frame">
-              <img
-                class="iso-artwork-img"
-                src="assets/hero-solar-wing.jpg"
-                alt="空间多板折展太阳翼与根部同步连杆机构轴测工程线稿"
-                width="1280"
-                height="720"
-              />
+            <div id="videos">
+              <h4>完整骨架</h4>
+              <p>换一组卸载条件，再加上薄膜负载，检验修正后的模型能否预测新的试验。下面是全尺寸骨架的仿真和两组方案的角度对照。</p>
+              <figure>
+              <video width="960" height="1408" controls playsinline preload="none" poster="assets/full-scale-deployment.webp" aria-label="全尺寸骨架展开仿真" aria-describedby="full-scale-deployment-caption">
+                <source src="assets/full-scale-deployment.mp4" type="video/mp4">
+              </video>
+              <figcaption id="full-scale-deployment-caption"><span>仿真</span>全尺寸串并联骨架逐步展开。 <a href="assets/full-scale-deployment.mp4" aria-label="单独打开全尺寸骨架展开仿真视频">单独播放 ↗</a></figcaption>
+            </figure>
+              <figure>
+              <a class="zoom" href="assets/skeleton-angle-optimization.webp" aria-label="放大查看，基准方案和优化方案各组关节的展开角度随时间变化，优化后曲线更加集中">
+                <img src="assets/skeleton-angle-optimization.webp" width="1440" height="1227" loading="lazy" decoding="async" alt="基准方案和优化方案各组关节的展开角度随时间变化，优化后曲线更加集中">
+              </a>
+              <figcaption>展开后半程，各关节转角更接近。见同步优化论文图 25、26。</figcaption>
+            </figure>
             </div>
           </div>
-
-          <div class="hero-curve-pane">
-            <div class="pane-caption-top" style="margin-bottom: 0.4rem;">
-              <span>FIG 02 — SYNCHRONIZATION &amp; LOCKING ENVELOPE</span>
-              <span>DIMENSIONLESS</span>
-            </div>
-            <svg viewBox="0 0 540 116" fill="none" role="img" aria-label="展开同步角偏差收敛与错峰锁定包络示意曲线">
-              <!-- Grid & Axes -->
-              <line x1="36" y1="16" x2="36" y2="96" stroke="#B5B2A6" stroke-width="1" />
-              <line x1="36" y1="96" x2="520" y2="96" stroke="#B5B2A6" stroke-width="1" />
-              <line x1="36" y1="56" x2="520" y2="56" stroke="#DCDAD1" stroke-width="1" />
-              <line x1="157" y1="16" x2="157" y2="96" stroke="#E5E3DB" stroke-width="1" />
-              <line x1="278" y1="16" x2="278" y2="96" stroke="#E5E3DB" stroke-width="1" />
-              <line x1="399" y1="16" x2="399" y2="96" stroke="#E5E3DB" stroke-width="1" />
-
-              <!-- Envelope dashed bounds -->
-              <path d="M36 92 C95 20, 165 20, 250 38 C335 50, 420 51, 520 52" stroke="#70757F" stroke-width="1" stroke-dasharray="3.5 3" />
-              <path d="M36 96 C120 92, 220 74, 325 64 C410 61, 465 60, 520 60" stroke="#70757F" stroke-width="1" stroke-dasharray="3.5 3" />
-
-              <!-- Primary kinematic synchronization wave (Cobalt) -->
-              <path d="M36 94 C78 92, 102 22, 140 22 C182 22, 204 78, 246 76 C288 74, 314 44, 358 46 C402 48, 435 61, 478 57 C498 55, 510 56, 520 56"
-                    stroke="#1E4F9E" stroke-width="1.75" fill="none" />
-
-              <!-- Secondary damped coupling response (International Orange) -->
-              <path d="M36 95 C88 94, 126 32, 168 32 C214 32, 242 70, 290 68 C338 66, 370 49, 418 51 C462 53, 492 57, 520 56"
-                    stroke="#D94E28" stroke-width="1.55" fill="none" />
-
-              <!-- Ticks -->
-              <text x="36" y="110" fill="#70757F" font-family="JetBrains Mono, Consolas, monospace" font-size="9">0.0</text>
-              <text x="157" y="110" fill="#70757F" font-family="JetBrains Mono, Consolas, monospace" font-size="9" text-anchor="middle">0.25</text>
-              <text x="278" y="110" fill="#70757F" font-family="JetBrains Mono, Consolas, monospace" font-size="9" text-anchor="middle">0.50</text>
-              <text x="399" y="110" fill="#70757F" font-family="JetBrains Mono, Consolas, monospace" font-size="9" text-anchor="middle">0.75</text>
-              <text x="520" y="110" fill="#70757F" font-family="JetBrains Mono, Consolas, monospace" font-size="9" text-anchor="end">t / T = 1.0</text>
-            </svg>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         01. 项目经历 (Four Core Past Works + Paper Title Links Only)
-         ===================================================================== -->
-    <section class="section-block" id="projects" aria-labelledby="sec-projects">
-      <div class="section-head">
-        <div class="section-num-box">
-          <span>01</span> / PROJECTS
-        </div>
-        <div class="section-title-box">
-          <h2 class="section-title" id="sec-projects">项目经历</h2>
-          <p class="section-note">仅展示工程问题与方法路线，不涉及具体型号参数与敏感实操</p>
-        </div>
-      </div>
-
-      <!-- Project 01 -->
-      <article class="project-row">
-        <div class="project-text">
-          <div>
-            <span class="project-index">PROJECT 01</span>
-            <h3 class="project-title">空间折展构架的无单元绳轮计算与展开同步优化</h3>
-            <p class="project-desc">
-              针对高展收比多闭链铰接杆式展开机构在装配误差下的过约束风险，以及柔性同步钢索在加卸载迟滞和滑轮摩擦作用下产生张力逐级衰减的问题，采用“构架—铰链—同步—锁定”功能解耦构型，通过局部球铰释放冗余自由度；建立区分加载拉伸刚度与保持刚度的绳索迟滞宏观本构，并以无单元绳轮传力与绳长相容算法替代高耗时的接触有限元离散，大幅提升多体动力学迭代计算效率。
-            </p>
-            <p class="project-desc">
-              在此基础上，结合“零件（卷簧/锁钩）—部件（平面气浮单臂）—系统（整机微重力吊挂与卸载效率敏感度）”三级试验修正标定动力学模型，开展兼顾锁定冲击力矩、峰值绳张力、同步角误差、支座反力与驱动储能裕度的多目标瞬态协同寻优，通过错峰锁定相位配置削减多铰同时撞击锁钩的冲击叠加。
-            </p>
-          </div>
-
-          <div class="paper-index">
-            <span class="paper-index-label">相关论文</span>
-            <a class="paper-link" href="https://doi.org/10.1016/j.ast.2026.113647" target="_blank" rel="noopener noreferrer">
-              Deploying in concert: Transient-dynamics-driven synchronization optimization for the deployable skeleton
-            </a>
-            <a class="paper-link" href="https://doi.org/10.1016/j.rineng.2025.106915" target="_blank" rel="noopener noreferrer">
-              Element-free rope pulley calculations: Advancing deployable skeleton performance optimization
-            </a>
-          </div>
-        </div>
-
-        <div class="project-diagram">
-          <div class="diagram-frame">
-            <svg viewBox="0 0 420 220" fill="none" role="img" aria-label="无单元绳轮张力传递与多目标错峰锁定权衡示意">
-              <!-- Left cell: Pulley-cable loop -->
-              <rect x="8" y="8" width="194" height="204" stroke="#D4D2C9" />
-              <text x="18" y="26" fill="#70757F" font-family="'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="10">无单元绳轮传力与迟滞分岔</text>
-
-              <circle cx="58" cy="112" r="24" fill="#F3F2EE" stroke="#16181D" stroke-width="1.5" />
-              <circle cx="58" cy="112" r="4" fill="#1E4F9E" />
-              <circle cx="154" cy="84" r="19" fill="#F3F2EE" stroke="#16181D" stroke-width="1.5" />
-              <circle cx="154" cy="84" r="4" fill="#1E4F9E" />
-
-              <line x1="58" y1="112" x2="154" y2="84" stroke="#16181D" stroke-width="2.2" />
-              <line x1="52" y1="89" x2="148" y2="66" stroke="#D94E28" stroke-width="1.4" />
-              <line x1="64" y1="135" x2="160" y2="102" stroke="#D94E28" stroke-width="1.4" stroke-dasharray="4 2.5" />
-
-              <text x="86" y="68" fill="#D94E28" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5">T₁</text>
-              <text x="92" y="138" fill="#363B42" font-family="JetBrains Mono, Consolas, monospace" font-size="9">T₂ = T₁·e^(-μα)</text>
-              <text x="18" y="182" fill="#363B42" font-family="'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="9.5">加载刚度 k_E ≠ 保持刚度 k_M</text>
-              <text x="18" y="198" fill="#70757F" font-family="JetBrains Mono, Consolas, monospace" font-size="8.5">∑ΔL_span + ΔL_arc = 0</text>
-
-              <!-- Right cell: Staggered locking impact reduction -->
-              <rect x="214" y="8" width="198" height="204" stroke="#D4D2C9" />
-              <text x="224" y="26" fill="#70757F" font-family="'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="10">同相锁定冲击 vs. 错峰协同</text>
-
-              <line x1="238" y1="176" x2="396" y2="176" stroke="#70757F" stroke-width="1.1" />
-              <line x1="238" y1="46" x2="238" y2="176" stroke="#70757F" stroke-width="1.1" />
-
-              <!-- Unoptimized sharp spike -->
-              <path d="M238 174 C270 168, 305 168, 326 168 C336 168, 343 56, 350 56 C357 56, 364 166, 396 172"
-                    stroke="#70757F" stroke-width="1.3" stroke-dasharray="3.5 2.5" fill="none" />
-              <text x="342" y="52" fill="#70757F" font-family="'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="9" text-anchor="end">同相冲击峰值</text>
-
-              <!-- Staggered lower multi-peak envelope -->
-              <path d="M238 174 C270 169, 300 169, 316 168 C326 167, 332 126, 339 126 C346 126, 354 118, 362 118 C370 118, 377 130, 384 130 C390 130, 393 162, 396 168"
-                    stroke="#1E4F9E" stroke-width="1.8" fill="rgba(30, 79, 158, 0.08)" />
-              <text x="246" y="120" fill="#1E4F9E" font-family="'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="9">错峰锁定包络</text>
-              <text x="396" y="194" fill="#70757F" font-family="JetBrains Mono, Consolas, monospace" font-size="8.5" text-anchor="end">t / T →</text>
-            </svg>
-          </div>
-          <p class="diagram-caption">无单元绳轮解析传力环与末端错峰锁定削峰示意。</p>
-        </div>
-      </article>
-
-      <!-- Project 02 -->
-      <article class="project-row">
-        <div class="project-text">
-          <div>
-            <span class="project-index">PROJECT 02</span>
-            <h3 class="project-title">变模态空间结构的动态响应重构</h3>
-            <p class="project-desc">
-              空间折展桁架与张拉结构在完成展开锁定后，受预紧力差异、接触边界刚度离散及载荷状态变化影响，结构固有频率与振型会发生显著漂移，且密集低频模态极易混叠；而在实际工程中只允许布置极少量稀疏传感器，难以直接测量关键未测部位的动力学响应。
-            </p>
-            <p class="project-desc">
-              该方法继承机构锁定后的预应力平衡态切线刚度，通过灵敏度分析与相关性去冗余筛选核心待修正参数；构建由稀疏测点模态峰值频率反演结构/边界刚度的代理映射以实时更新有限元振型矩阵，并引入调频经验模态分解（FM-EMD）分离密集模态响应，结合模态叠加法重构未测位置的动态位移与应变时程。
-            </p>
-          </div>
-
-          <div class="paper-index">
-            <span class="paper-index-label">相关论文</span>
-            <a class="paper-link" href="https://doi.org/10.1016/j.ast.2025.110170" target="_blank" rel="noopener noreferrer">
-              Dynamic response reconstruction for variable-mode aerospace structures
-            </a>
-          </div>
-        </div>
-
-        <div class="project-diagram">
-          <div class="diagram-frame">
-            <svg viewBox="0 0 420 220" fill="none" role="img" aria-label="稀疏频谱刚度反演与变模态未测点动态响应重构流程">
-              <rect x="8" y="8" width="404" height="204" stroke="#D4D2C9" />
-
-              <rect x="22" y="28" width="112" height="68" fill="#F3F2EE" stroke="#16181D" stroke-width="1.2" />
-              <text x="30" y="47" fill="#16181D" font-family="'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="10" font-weight="600">01 稀疏测点频谱</text>
-              <text x="30" y="65" fill="#363B42" font-family="'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="9">提取漂移峰值 Δω</text>
-              <text x="30" y="81" fill="#70757F" font-family="'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="8.5">灵敏度参数去冗余</text>
-
-              <line x1="134" y1="62" x2="154" y2="62" stroke="#D94E28" stroke-width="1.5" />
-
-              <rect x="154" y="28" width="112" height="68" fill="#F3F2EE" stroke="#1E4F9E" stroke-width="1.3" />
-              <text x="162" y="47" fill="#1E4F9E" font-family="'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="10" font-weight="600">02 刚度代理反演</text>
-              <text x="162" y="65" fill="#363B42" font-family="'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="9">修正边界/预紧刚度</text>
-              <text x="162" y="81" fill="#70757F" font-family="JetBrains Mono, Consolas, monospace" font-size="8.5">K_T → Φ_updated</text>
-
-              <line x1="266" y1="62" x2="286" y2="62" stroke="#D94E28" stroke-width="1.5" />
-
-              <rect x="286" y="28" width="112" height="68" fill="#F3F2EE" stroke="#16181D" stroke-width="1.2" />
-              <text x="294" y="47" fill="#16181D" font-family="'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="10" font-weight="600">03 密集模态重构</text>
-              <text x="294" y="65" fill="#363B42" font-family="'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="9">FM-EMD 模态解耦</text>
-              <text x="294" y="81" fill="#70757F" font-family="'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="8.5">推演未测关键点时程</text>
-
-              <!-- Lower waveform reconstruction plot -->
-              <rect x="22" y="114" width="376" height="82" fill="#FCFBF9" stroke="#D4D2C9" />
-              <text x="32" y="131" fill="#70757F" font-family="'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="9">未测节点拍振响应重构对比（实线：真实响应 / 虚线：反演重构）</text>
-              <path d="M34 166 C50 138, 64 190, 80 162 C96 136, 110 186, 126 164 C142 146, 156 180, 172 164 C188 152, 202 176, 218 164 C234 142, 248 184, 264 163 C280 148, 294 178, 310 164 C326 154, 342 173, 358 164 C372 158, 382 169, 390 164"
-                    stroke="#16181D" stroke-width="1.5" fill="none" />
-              <path d="M34 166 C50 140, 64 188, 80 162 C96 138, 110 184, 126 164 C142 147, 156 179, 172 164 C188 153, 202 175, 218 164 C234 144, 248 182, 264 163 C280 149, 294 177, 310 164 C326 155, 342 172, 358 164 C372 159, 382 168, 390 164"
-                    stroke="#D94E28" stroke-width="1.3" stroke-dasharray="3.5 3" fill="none" />
-            </svg>
-          </div>
-          <p class="diagram-caption">由稀疏频率漂移更新刚度与振型，分离密集模态并重构未测位置响应。</p>
-        </div>
-      </article>
-
-      <!-- Project 03 -->
-      <article class="project-row">
-        <div class="project-text">
-          <div>
-            <span class="project-index">PROJECT 03</span>
-            <h3 class="project-title">挠性太阳翼动力学建模与在轨/光照参数辨识</h3>
-            <p class="project-desc">
-              大型柔性太阳翼基频低、阻尼小，且在轨进出阴影区及对日定向过程中受太阳辐射热梯度影响，结构刚度与模态频率随光照热态持续变化。传统接触式贴片测试难以覆盖在轨服役状态，也增加了地面展开测试的装调负担。
-            </p>
-            <p class="project-desc">
-              基于绝对节点坐标法（ANCF）建立大变形挠性太阳翼刚柔耦合动力学模型，完成多源激励下的模态参数辨识与姿态控制耦合验证；进一步结合单目无靶标光流特征追踪、驱动状态遥测及光照热致特性分析，实现柔性太阳翼动力学参数的非接触与自主辨识。
-            </p>
-          </div>
-
-          <div class="paper-index">
-            <span class="paper-index-label">相关论文</span>
-            <a class="paper-link" href="https://www.yhxb.org.cn/thesisDetails#10.3873/j.issn.1000-1328.2025.02.007" target="_blank" rel="noopener noreferrer">
-              挠性航天器动力学状态的自主识别与监测
-            </a>
-            <a class="paper-link" href="https://www.yhxb.org.cn/thesisDetails#10.3873/j.issn.1000-1328.2025.08.017" target="_blank" rel="noopener noreferrer">
-              考虑光照特性的卫星柔性太阳翼动力学参数辨识方法
-            </a>
-            <a class="paper-link" href="https://aca.spacejournal.cn/article/doi/10.3969/j.issn.1674-1579.2024.01.008" target="_blank" rel="noopener noreferrer">
-              基于ANCF的挠性太阳翼动力学建模及模态辨识研究
-            </a>
-          </div>
-        </div>
-
-        <div class="project-diagram">
-          <div class="diagram-frame">
-            <svg viewBox="0 0 420 220" fill="none" role="img" aria-label="ANCF柔性太阳翼大变形网格、光照热态影响与无靶标特征点追踪示意">
-              <rect x="8" y="8" width="404" height="204" stroke="#D4D2C9" />
-              <text x="20" y="27" fill="#70757F" font-family="'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="10">ANCF 挠性翼模态变形与光照/视觉非接触辨识</text>
-
-              <!-- Clamped root wall -->
-              <line x1="42" y1="62" x2="42" y2="168" stroke="#16181D" stroke-width="2.2" />
-              <line x1="34" y1="72" x2="42" y2="64" stroke="#70757F" stroke-width="1.1" />
-              <line x1="34" y1="92" x2="42" y2="84" stroke="#70757F" stroke-width="1.1" />
-              <line x1="34" y1="112" x2="42" y2="104" stroke="#70757F" stroke-width="1.1" />
-              <line x1="34" y1="132" x2="42" y2="124" stroke="#70757F" stroke-width="1.1" />
-              <line x1="34" y1="152" x2="42" y2="144" stroke="#70757F" stroke-width="1.1" />
-
-              <!-- Undeformed reference solar wing outline -->
-              <rect x="42" y="96" width="224" height="36" stroke="#B5B2A6" stroke-width="1" stroke-dasharray="3.5 3" />
-
-              <!-- Deformed flexible bending/torsion solar wing -->
-              <path d="M42 96 C105 94, 175 78, 264 56 L270 90 C180 112, 108 128, 42 132 Z"
-                    fill="rgba(30, 79, 158, 0.07)" stroke="#16181D" stroke-width="1.5" />
-              <line x1="98" y1="91" x2="101" y2="126" stroke="#16181D" stroke-width="1" />
-              <line x1="154" y1="81" x2="158" y2="116" stroke="#16181D" stroke-width="1" />
-              <line x1="210" y1="69" x2="215" y2="103" stroke="#16181D" stroke-width="1" />
-
-              <!-- Markerless optical flow corner feature points -->
-              <circle cx="154" cy="81" r="3.3" fill="#D94E28" />
-              <circle cx="210" cy="69" r="3.3" fill="#D94E28" />
-              <circle cx="264" cy="56" r="3.6" fill="#D94E28" />
-              <line x1="264" y1="96" x2="264" y2="59" stroke="#D94E28" stroke-width="1.2" stroke-dasharray="2.5 2" />
-
-              <!-- Right side identification summary -->
-              <rect x="292" y="48" width="106" height="136" fill="#F3F2EE" stroke="#D4D2C9" />
-              <text x="302" y="69" fill="#1E4F9E" font-family="'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="9.5" font-weight="600">多源特征融合</text>
-              <text x="302" y="91" fill="#363B42" font-family="'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="8.8">· 无靶标角点光流</text>
-              <text x="302" y="111" fill="#363B42" font-family="'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="8.8">· 光照热致刚度漂移</text>
-              <text x="302" y="131" fill="#363B42" font-family="'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="8.8">· 驱动/姿态遥测</text>
-              <line x1="302" y1="146" x2="388" y2="146" stroke="#D4D2C9" />
-              <text x="302" y="166" fill="#16181D" font-family="'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="8.8">输出：实时频率/阻尼</text>
-
-              <text x="46" y="192" fill="#70757F" font-family="'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="9">红点：自然纹理角点非接触追踪位移 u(x, t)</text>
-            </svg>
-          </div>
-          <p class="diagram-caption">大变形挠性太阳翼建模、自然特征点光流追踪与热致参数漂移辨识。</p>
-        </div>
-      </article>
-
-      <!-- Project 04 -->
-      <article class="project-row">
-        <div class="project-text">
-          <div>
-            <span class="project-index">PROJECT 04</span>
-            <h3 class="project-title">变速反作用飞轮高精度微振动扰动建模</h3>
-            <p class="project-desc">
-              反作用飞轮是高精稳航天器的主要星上微振动源。传统经验扰动模型多基于离散稳态转速测试数据拼接，当飞轮在姿态机动或角动量管理过程中连续变速穿越支撑结构或大挠性附件谐振区时，容易出现相位不连续与宽频激振能量失真。
-            </p>
-            <p class="project-desc">
-              依托六维力台全转速扫频测试，分离主谐波、高次谐波与结构耦合模态特征，构建含能量补偿机制的连续相位非线性谐波幅速扰动模型，使变速调速全过程的扰动力/力矩相位平滑演化，为整星刚柔耦合指向稳定度评估提供高精度扰动输入。
-            </p>
-          </div>
-
-          <div class="paper-index">
-            <span class="paper-index-label">相关论文</span>
-            <a class="paper-link" href="https://doi.org/10.1016/j.actaastro.2026.11.016" target="_blank" rel="noopener noreferrer">
-              High-precision perturbation model of variable speed reaction wheels
-            </a>
-          </div>
-        </div>
-
-        <div class="project-diagram">
-          <div class="diagram-frame">
-            <svg viewBox="0 0 420 220" fill="none" role="img" aria-label="变速反作用飞轮多阶谐波扫频坎贝尔图与连续相位演化示意">
-              <rect x="8" y="8" width="404" height="204" stroke="#D4D2C9" />
-              <text x="20" y="27" fill="#70757F" font-family="'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="10">变速扫频谐波轨迹与连续相位积分 φ(t) = ∫ hᵢ·Ω(τ) dτ</text>
-
-              <line x1="46" y1="180" x2="254" y2="180" stroke="#70757F" stroke-width="1.1" />
-              <line x1="46" y1="44" x2="46" y2="180" stroke="#70757F" stroke-width="1.1" />
-
-              <!-- Structural resonance horizontal band -->
-              <rect x="47" y="106" width="206" height="14" fill="rgba(30, 79, 158, 0.1)" />
-              <line x1="46" y1="113" x2="254" y2="113" stroke="#1E4F9E" stroke-width="1.2" stroke-dasharray="4 3" />
-
-              <!-- Harmonic order lines -->
-              <line x1="46" y1="180" x2="244" y2="96" stroke="#16181D" stroke-width="1.5" />
-              <line x1="46" y1="180" x2="216" y2="48" stroke="#16181D" stroke-width="1.25" />
-              <line x1="46" y1="180" x2="146" y2="48" stroke="#70757F" stroke-width="1.1" />
-
-              <!-- Crossover nodes -->
-              <circle cx="97" cy="113" r="3.8" fill="#FCFBF9" stroke="#D94E28" stroke-width="1.8" />
-              <circle cx="132" cy="113" r="3.8" fill="#FCFBF9" stroke="#D94E28" stroke-width="1.8" />
-              <circle cx="204" cy="113" r="3.8" fill="#FCFBF9" stroke="#D94E28" stroke-width="1.8" />
-
-              <text x="254" y="196" fill="#70757F" font-family="'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="9" text-anchor="end">飞轮转速 Ω(t) →</text>
-              <text x="38" y="54" fill="#70757F" font-family="JetBrains Mono, Consolas, monospace" font-size="8.5" text-anchor="end">f</text>
-
-              <!-- Right side continuous-phase sweep wave -->
-              <rect x="272" y="46" width="126" height="134" fill="#F3F2EE" stroke="#D4D2C9" />
-              <text x="282" y="66" fill="#16181D" font-family="'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="9.5" font-weight="600">过谐振瞬态包络</text>
-              <path d="M282 126 C288 118, 293 134, 299 126 C304 110, 309 142, 315 126 C320 94, 325 158, 330 126 C335 88, 340 164, 345 126 C350 104, 355 148, 360 126 C365 116, 370 136, 375 126 C380 120, 385 132, 390 126"
-                    stroke="#D94E28" stroke-width="1.35" fill="none" />
-              <text x="282" y="168" fill="#70757F" font-family="'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="8.5">连续调速相位无跳变</text>
-            </svg>
-          </div>
-          <p class="diagram-caption">多阶谐波穿越结构谐振频带与连续相位瞬态调频包络。</p>
+        </details>
+        <div class="publications">
+          <h4>相关论文 <small>第一作者</small></h4>
+          <ul class="papers" aria-label="相关论文">
+              <li>
+                <a href="https://doi.org/10.1016/j.ast.2026.113647" lang="en" target="_blank" rel="noopener noreferrer">Deploying in concert: Transient-dynamics-driven synchronization optimization for the deployable skeleton<span aria-hidden="true">↗</span></a>
+                <div class="identifier"><code>10.1016/j.ast.2026.113647</code><button type="button" class="copy" hidden>复制 DOI</button></div>
+              </li>
+              <li>
+                <a href="https://doi.org/10.1016/j.rineng.2025.106915" lang="en" target="_blank" rel="noopener noreferrer">Element-free rope pulley calculations: Advancing deployable skeleton performance optimization<span aria-hidden="true">↗</span></a>
+                <div class="identifier"><code>10.1016/j.rineng.2025.106915</code><button type="button" class="copy" hidden>复制 DOI</button></div>
+              </li>
+            </ul>
         </div>
       </article>
     </section>
 
-    <!-- =====================================================================
-         02. 当前聚焦 (Reserved Slot for Later Reference Materials)
-         ===================================================================== -->
-    <section class="section-block" id="focus" aria-labelledby="sec-focus">
-      <div class="section-head">
-        <div class="section-num-box">
-          <span>02</span> / CURRENT FOCUS
+    <section id="projects" aria-labelledby="sec-projects">
+      <h2 id="sec-projects"><span>02</span>项目经历</h2>
+      <article class="row project" id="solar-wing" aria-labelledby="solar-array-tracking-title">
+        <div>
+          <p class="tag">挠性太阳翼 / 视觉测量与模态辨识</p>
+          <h3 id="solar-array-tracking-title">从视频里读出太阳翼的振动</h3>
+          <p>翼面没有贴标记点，能从画面看出哪里在振动吗？我用光流法跟踪翼面纹理和角点，把多处像素位移画成曲线，再比较不同片段的频谱。</p>
+          <p>这段单目视频展示了跟踪过程。要得到结构的真实位移和模态参数，还需要几何标定、成像质量检查和独立验证。</p>
+          <details>
+            <summary>三项合作研究分别验证了什么？</summary>
+            <p>一项研究用双目视觉重建位移，在地面试验中得到 2.63% 的模态辨识误差。另一项先筛选曝光合适的图像，降低光照变化对辨识的影响。第三项用绝对节点坐标法建立挠性太阳翼模型，分析它的振动模态。</p>
+          </details>
         </div>
-        <div class="section-title-box">
-          <h2 class="section-title" id="sec-focus">当前聚焦</h2>
+        <div class="media">
+          <figure>
+              <video width="1280" height="720" controls playsinline preload="none" poster="assets/solar-array-tracking.webp" aria-label="太阳翼局部视频的无标记点跟踪" aria-describedby="solar-array-tracking-caption">
+                <source src="assets/solar-array-tracking.mp4" type="video/mp4">
+              </video>
+              <figcaption id="solar-array-tracking-caption"><span>跟踪演示</span>编号标出翼面上的自然特征点。 <a href="assets/solar-array-tracking.mp4" aria-label="单独打开太阳翼局部视频的无标记点跟踪视频">单独播放 ↗</a></figcaption>
+            </figure>
         </div>
-      </div>
+        <ul class="papers" aria-label="合作论文">
+            <li>
+              <a href="https://www.spacejournal.cn/yhxb/article/doi/10.3873/j.issn.1000-1328.2025.02.007" target="_blank" rel="noopener noreferrer">挠性航天器动力学状态的自主识别与监测<span aria-hidden="true">↗</span></a>
+              <div class="identifier"><code>10.3873/j.issn.1000-1328.2025.02.007</code><button type="button" class="copy" hidden>复制 DOI</button></div>
+            </li>
+            <li>
+              <a href="https://www.spacejournal.cn/yhxb/article/doi/10.3873/j.issn.1000-1328.2025.08.017" target="_blank" rel="noopener noreferrer">考虑光照特性的卫星柔性太阳翼动力学参数辨识方法<span aria-hidden="true">↗</span></a>
+              <div class="identifier"><code>10.3873/j.issn.1000-1328.2025.08.017</code><button type="button" class="copy" hidden>复制 DOI</button></div>
+            </li>
+            <li>
+              <a href="https://aca.spacejournal.cn/article/doi/10.3969/j.issn.1674-1579.2024.01.008" target="_blank" rel="noopener noreferrer">基于ANCF的挠性太阳翼动力学建模及模态辨识研究<span aria-hidden="true">↗</span></a>
+              <div class="identifier"><code>10.3969/j.issn.1674-1579.2024.01.008</code><button type="button" class="copy" hidden>复制 DOI</button></div>
+            </li>
+          </ul>
+      </article>
+      <article class="row project" id="response" aria-labelledby="response-title">
+        <div>
+          <p class="tag">变模态空间结构 / 动态响应重构</p>
+          <h3 id="response-title">测不到的位置，振动有多大？</h3>
+          <p>展开骨架已经锁定，薄膜还在振动。如果连接处的刚度也变了，用原来的模型推算未装传感器的位置，误差会有多大？</p>
+          <p>我用少量测点的振动数据估计刚度变化，更新有限元模型。再挑出没有参与计算的测点，把它们的实测曲线和模型预测叠在一起，检查波峰的高度和出现时间。</p>
+          <details>
+            <summary>模型更新后，预测改善了多少？</summary>
+            <p>我用有限元计算生成样本，训练长短期记忆网络，估计影响振动的参数。在加入 15% 测量噪声的空间桁架数值算例中，更新模型后，未测点响应误差从 11.6% 降到 5.3%。锁定框架试验则用运动捕捉数据，在 50 组边界工况下核对振动频率和幅值。这两组结果来自学位论文第 5 章。</p>
+          </details>
+        </div>
+        <div class="media">
+          <figure>
+              <a class="zoom" href="assets/response-reconstruction-summary.webp" aria-label="放大查看，从测点采集振动信号，更新桁架模型，再估算未测点的响应">
+                <img src="assets/response-reconstruction-summary.webp" width="1961" height="802" loading="lazy" decoding="async" alt="从测点采集振动信号，更新桁架模型，再估算未测点的响应">
+              </a>
+              <figcaption><span>FIG 04</span>空间桁架算例中的测点与待估计位置。</figcaption>
+            </figure>
+          <figure>
+              <a class="zoom" href="assets/response-reconstruction.webp" aria-label="放大查看，参考位移、变参数模型和固定模型的位移曲线对比">
+                <img src="assets/response-reconstruction.webp" width="1400" height="380" loading="lazy" decoding="async" alt="参考位移、变参数模型和固定模型的位移曲线对比">
+              </a>
+              <figcaption><span>FIG 05</span>右侧放大波峰附近的差异，观察模型更新对幅值的影响。</figcaption>
+            </figure>
+        </div>
+        <ul class="papers" aria-label="相关论文">
+            <li>
+              <a href="https://doi.org/10.1016/j.ast.2025.110170" lang="en" target="_blank" rel="noopener noreferrer">Dynamic response reconstruction for variable-mode aerospace structures<span aria-hidden="true">↗</span></a>
+              <div class="identifier"><code>10.1016/j.ast.2025.110170</code><button type="button" class="copy" hidden>复制 DOI</button></div>
+            </li>
+          </ul>
+      </article>
+      <article class="row project" id="reaction-wheel-project" aria-labelledby="reaction-wheel-title">
+        <div>
+          <p class="tag">反作用飞轮 / 微振动建模</p>
+          <h3 id="reaction-wheel-title">飞轮转速在变，扰动怎么预测？</h3>
+          <p>飞轮加速时，振动频率也在变。我用两型反作用飞轮、四种力矩工况的试验数据，提取振幅与转速的关系，保持相位连续，重建变速过程中的扰动。</p>
+          <p>小额定力矩飞轮的能量误差通常低于 6%。另一型飞轮对工况更敏感，换力矩后沿用原有参数，偏差会明显增大。</p>
+          <details id="attitude-title">
+            <summary>这组扰动数据怎么用？</summary>
+            <p>把重建的扰动输入整星刚柔耦合模型，在姿态闭环仿真中评估稳态指向精度。换飞轮或改变力矩工况时，先用实测信号检查模型能否沿用。</p>
+            <figure>
+              <a class="zoom" href="assets/reaction-wheel-spacecraft.webp" aria-label="放大查看，带柔性附件的整星仿真模型">
+                <img src="assets/reaction-wheel-spacecraft.webp" width="817" height="227" loading="lazy" decoding="async" alt="带柔性附件的整星仿真模型">
+              </a>
+              <figcaption>整星刚柔耦合模型，供指向精度仿真使用。</figcaption>
+            </figure>
+          </details>
+        </div>
+        <div class="media">
+          <figure>
+              <a class="zoom" href="assets/reaction-wheel-test.webp" aria-label="放大查看，反作用飞轮、六向测力平台和信号采集设备的连接示意图">
+                <img src="assets/reaction-wheel-test.webp" width="1423" height="728" loading="lazy" decoding="async" alt="反作用飞轮、六向测力平台和信号采集设备的连接示意图">
+              </a>
+              <figcaption><span>FIG 06</span>变速试验平台 · 同步记录转速变化和扰动载荷。</figcaption>
+            </figure>
+        </div>
+        <ul class="papers" aria-label="相关论文">
+            <li>
+              <a href="https://doi.org/10.1016/j.actaastro.2026.11.016" lang="en" target="_blank" rel="noopener noreferrer">High-precision perturbation model of variable speed reaction wheels<span aria-hidden="true">↗</span></a>
+              <div class="identifier"><code>10.1016/j.actaastro.2026.11.016</code><button type="button" class="copy" hidden>复制 DOI</button></div>
+            </li>
+          </ul>
+      </article>
+    </section>
 
-      <div class="focus-grid">
-        <div class="focus-org">
-          <span class="focus-meta-label">现任职单位</span>
-          <h3 class="focus-company">
-            <a href="https://www.hongqing.tech/" target="_blank" rel="noopener noreferrer" style="white-space: nowrap;">上海蓝箭鸿擎空间科技有限公司 ↗</a>
-          </h3>
-          <p class="focus-role">机构工程师 · 上海</p>
+    <section id="focus" aria-labelledby="sec-focus">
+      <h2 id="sec-focus"><span>03</span>当前聚焦</h2>
+      <div class="row focus" id="now">
+        <div>
+          <h3>从一台样机到一批太阳翼</h3>
+          <p>同一套图纸，换一批零件、换一位装配人员，展开还会一样吗？我现在关心哪些差异会影响同步与锁定，以及怎样用地面试验尽早发现它们。</p>
+          <p class="goal">我的长期目标是成为交付在轨太阳翼数量最多的机构工程师。</p>
         </div>
-
-        <div class="focus-placeholder">
-          <div class="placeholder-box">
-            <span class="placeholder-tag">PENDING UPDATE // 内容待补充</span>
-            <p class="placeholder-text">
-              围绕商业航天空间展开机构的近期工程重心与阶段思考整理中，后续结合具体参考脉络补充更新。
-            </p>
-          </div>
+        <div class="bio">
+          <p class="tag">夏斌 / Bin Xia</p>
+          <p>机构工程师 · 上海<br><a target="_blank" rel="noopener noreferrer" href="https://www.hongqing.tech/">上海蓝箭鸿擎空间科技有限公司 ↗</a></p>
+          <p>哈尔滨工业大学 · 工学博士<br>航空宇航科学与技术 · 2026 年 9 月毕业</p>
         </div>
       </div>
     </section>
 
-    <!-- =====================================================================
-         03. 工程思考 (Laid Out Flat On-Page for Direct Reading)
-         ===================================================================== -->
-    <section class="section-block" id="thinking" aria-labelledby="sec-thinking">
-      <div class="section-head">
-        <div class="section-num-box">
-          <span>03</span> / PERSPECTIVES
-        </div>
-        <div class="section-title-box">
-          <h2 class="section-title" id="sec-thinking">工程思考</h2>
-          <p class="section-note">日常沉淀的机构工程判断与方法取舍，直接平铺阅读</p>
-        </div>
-      </div>
+    <section id="thinking" aria-labelledby="sec-thinking">
+      <h2 id="sec-thinking"><span>04</span>工程思考</h2>
+      <ol class="topics">
+        <li><span>一次成功的试验，<span>究竟能证明多少？</span></span></li>
+        <li><span>仿真结果很漂亮，<span>我为什么依然不放心？</span></span></li>
+        <li><span>博士毕业后，<span>我对机构设计有哪些新的认识？</span></span></li>
+        <li><span>从科研样机到批量产品，<span>哪些设计习惯需要改变？</span></span></li>
+        <li><span>做动力学仿真的人，<span>为什么应该经常去试验现场？</span></span></li>
+        <li><span>一篇论文发表之后，<span>还有哪些问题没有解决？</span></span></li>
+      </ol>
+    </section>
 
-      <!-- Essay 01 -->
-      <article class="thinking-article">
-        <div class="thinking-head">
-          <span class="thinking-num">NOTE 01</span>
-          <h3 class="thinking-title">平板星批量化太阳翼：从“单件精调”到“包络放行”</h3>
-          <p class="thinking-summary">
-            当研制对象从单颗定制卫星转向一箭多星堆叠发射的批量平板星，机构设计的核心交付物需要从“单点最优参数”转向“公差鲁棒窗口与快速判据”。
-          </p>
+    <section id="side-quests" aria-labelledby="sec-side">
+      <h2 id="sec-side"><span>05</span>其他探索</h2>
+      <dl class="explore">
+        <div id="connector">
+          <dt>模块化在轨快换接口</dt>
+          <dd>从机械总体方案和结构设计，做到公差分析、装配与功能验证。重点检查导向和连接能否在装配偏差下顺利完成。</dd>
         </div>
+        <div id="cable">
+          <dt>柔性线缆布线与隔振</dt>
+          <dd>把线缆的初始形状放进多体模型，比较不同布线路径传递的振动。另在卸载工装上做过电缆组件的模态辨识。</dd>
+        </div>
+        <div id="scissors">
+          <dt id="scissors-title">绳驱剪叉与薄膜展开</dt>
+          <dd>用瞬态仿真比较绕线速度对剪叉运动的影响。在<a href="#film">遮光薄膜试验</a>中，检查骨架展开与膜面跟随之间的时间差。</dd>
+        </div>
+        <div>
+          <dt>空间自重构单元机构</dt>
+          <dd>探索单元之间的连接方式，研究同一组模块如何改变拼接角度，组合成不同构型。</dd>
+        </div>
+      </dl>
+    </section>
 
-        <div class="thinking-body">
-          <p>
-            单星科研阶段允许围绕一套飞行件做长周期的精细网格仿真与反复配重微调；但在堆叠发射的平板卫星星座中，太阳翼机构同时面临三项新约束：一是法向收纳厚度极度受限，多点压紧释放解锁瞬间的微小不同步比中段展开更容易诱发相邻翼板初段擦碰；二是大展收比带来的低锁定基频与卫星敏捷机动带宽矛盾突出；三是连续批产的总装节拍不允许每套翼都靠人工贴满接触式传感器做慢速标定。
-          </p>
-          <div class="thinking-keyline">
-            批量化机构工程中最危险的假象，是在标称参数下调出一条极其漂亮的展开曲线，却忽略了它在弹性元件批次散差与温变摩擦漂移下的脆弱性。
-          </div>
-          <p>
-            面向批产的方法进化，并不是抛弃高保真刚柔多体建模，而是让高保真模型退回“基准标定器”的位置——用首件精细分层试验和高保真模型去生产<strong>无量纲快速设计判据与参数化降阶模型</strong>，把设计输出从单一预紧角升级为<strong>保证锁定可靠且根部冲击不超标的“弹簧力矩—摩擦—间隙公差可行窗口”</strong>。配合剥离地面常压空气阻尼伪影后的无靶标视觉与驱动遥测快速比对，才能真正跑通适应星座节拍的出厂放行流程。
-          </p>
+    <section id="years" aria-labelledby="sec-years">
+      <h2 id="sec-years"><span>06</span>年度记录</h2>
+      <article class="annual" id="year-2026">
+        <time datetime="2026">2026</time>
+        <div>
+          <h3>从博士毕业到做机构工程师</h3>
+          <p>9 月，我从哈尔滨工业大学博士毕业，到上海做机构工程。读博时，我反复对照样机的展开动作和仿真曲线。走到工程岗位，我想把一件事练得更扎实。</p>
+          <p>每次拿出设计方案，都能说清楚自己做了哪些假设，准备用什么试验去检验，看到什么结果会改变原来的判断。</p>
         </div>
       </article>
-
-      <!-- Essay 02 -->
-      <article class="thinking-article">
-        <div class="thinking-head">
-          <span class="thinking-num">NOTE 02</span>
-          <h3 class="thinking-title">展开仿真与地面卸载试验的“证据边界”</h3>
-          <p class="thinking-summary">
-            盲信未经分层标定的仿真云图，与把地面常压吊挂成功直接等同于在轨高可靠锁定，是展开机构评审中最常见的两类误判。
-          </p>
-        </div>
-
-        <div class="thinking-body">
-          <p>
-            高保真多体仿真的真正长处在于<strong>受控参数敏感度剥离与真空零重力外推</strong>，但它对工艺走线附加阻力以及锁钩间隙粘滑摩擦的形式误差存在天然盲区，必须靠元件与单铰实测输入边界；反过来，地面整翼吊挂或气浮展开试验虽然检验了真实的机械装配链，却不可避免地混入了悬索铅垂偏角恢复力、滑车随动滞后以及<strong>大面积翼板在常压下的空气压差阻尼</strong>。
-          </p>
-          <div class="thinking-keyline">
-            地面常压展开试验中，空气阻尼充当了天然的“气动缓冲器”，极易造成地面实测末端冲击温和、入轨真空下锁定撞击显著放大的反向误导。
-          </div>
-          <p>
-            因此，可采信的在轨裕度证据必须靠“仿真与试验互锁”来构建：先在零件与部件级锁死弹簧和摩擦本构，再把卸载吊索与空气阻尼显式建入地面联合仿真模型并与整翼试验对齐；待联合模型验证通过后，于数字空间内干净切除吊索与空气阻尼项、代入高低温真空摩擦上下界，最终外推得到的展开裕度与冲击包络才具备严密的物理自洽性。
-          </p>
-        </div>
-      </article>
     </section>
 
-    <!-- =====================================================================
-         04. 支线任务 (Placed Near Bottom, Brief Phrases & Single Sentences)
-         ===================================================================== -->
-    <section class="section-block" id="side-quests" aria-labelledby="sec-side">
-      <div class="section-head">
-        <div class="section-num-box">
-          <span>04</span> / SIDE TASKS
+    <section id="contact" aria-labelledby="sec-contact">
+      <h2 id="sec-contact"><span>07</span>联系</h2>
+      <div class="contact">
+        <div>
+          <h3>欢迎交流</h3>
+          <p>如果你也在做展开机构、动力学建模或地面试验，欢迎来信。</p>
         </div>
-        <div class="section-title-box">
-          <h2 class="section-title" id="sec-side">支线任务</h2>
-          <p class="section-note">过往参与过的其他机构与动力学旁支课题简录</p>
-        </div>
-      </div>
-
-      <div class="side-grid">
-        <div class="side-item">
-          <h3 class="side-title"><span>04.1</span>三维柔性线缆隔振布线</h3>
-          <p class="side-desc">高精稳平台空间线缆几何数字孪生建模与微振动干扰传递路径布线优化。</p>
-        </div>
-        <div class="side-item">
-          <h3 class="side-title"><span>04.2</span>模块化在轨快换接口</h3>
-          <p class="side-desc">兼顾大容差导向捕获与机—电—热紧固耦合的模块化连接机构设计。</p>
-        </div>
-        <div class="side-item">
-          <h3 class="side-title"><span>04.3</span>绳驱剪叉与折叠薄膜展开分析</h3>
-          <p class="side-desc">大展收比剪叉骨架与柔性薄膜阵面同步展开过程的张力与稳定性协调分析。</p>
-        </div>
-        <div class="side-item">
-          <h3 class="side-title"><span>04.4</span>空间自重构单元机构</h3>
-          <p class="side-desc">支持多模块在轨拓扑切换与自适应角度拼接的单元连接机构构型探索。</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         05. 联系
-         ===================================================================== -->
-    <section class="section-block" id="contact" aria-labelledby="sec-contact" style="border-bottom: none;">
-      <div class="section-head">
-        <div class="section-num-box">
-          <span>05</span> / CONTACT
-        </div>
-        <div class="section-title-box">
-          <h2 class="section-title" id="sec-contact">联系</h2>
-        </div>
-      </div>
-
-      <div class="contact-row">
-        <p class="contact-note">
-          欢迎围绕空间展开机构设计、多体动力学与工程测试方法进行邮件交流。
-        </p>
-
-        <div class="email-group">
-          <a class="email-link" href="mailto:xiabin@hongqing.tech">xiabin@hongqing.tech</a>
-          <button class="copy-btn" id="copy-email-btn" type="button" data-email="xiabin@hongqing.tech">复制邮箱</button>
-        </div>
+        <div class="address"><a href="mailto:xiabin@hongqing.tech">xiabin@hongqing.tech</a><button type="button" id="copy-email-btn" class="copy" hidden>复制邮箱</button></div>
       </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <span>© 2026 星桁 · STAR TRUSS</span>
-      <span>机构工程师 · 上海</span>
-    </div>
+  <footer class="shell">
+    <p>© 2026 夏斌 · 星桁 <span>更新于 <time datetime="2026-12-13">2026.12.13</time></span></p>
+    <a href="#top">回到顶部 ↑</a>
   </footer>
-
-  <script src="main.js"></script>
+  <dialog id="viewer" aria-labelledby="description">
+    <div class="tools">
+      <p id="description"></p>
+      <button type="button" aria-pressed="false" class="enlarge">放大</button>
+      <button type="button" autofocus class="close">关闭 ×</button>
+    </div>
+    <div class="canvas" tabindex="0" role="region" aria-label="图片，可滚动查看"></div>
+  </dialog>
+  <p id="notice" role="status"></p>
 </body>
 </html>
