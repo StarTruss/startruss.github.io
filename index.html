@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>夏斌 Bin Xia · 星桁 Star Truss｜航天机构工程师</title>
-  <meta name="description" content="夏斌的个人主页。航天机构工程师，记录展开机构设计、太阳翼测量、动力学仿真和地面试验中的工程问题与验证结果。">
+  <title>星桁 Star Truss｜太阳翼与姿控系统协同设计</title>
+  <meta name="description" content="星桁，航天机构工程师的个人主页。记录空间展开机构设计、动力学仿真与地面试验，关注太阳翼与整星姿控系统的兼容性和协同设计。">
   <link rel="canonical" href="https://startruss.github.io/">
   <meta name="theme-color" content="#f3f2ee">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:url" content="https://startruss.github.io/">
   <meta property="og:site_name" content="星桁 Star Truss">
-  <meta property="og:title" content="夏斌 · 航天机构工程师｜星桁 Star Truss">
-  <meta property="og:description" content="太阳翼如何可靠展开，又能平稳锁定？从机构设计、动力学仿真到地面试验。">
-  <meta property="og:image" content="https://startruss.github.io/assets/share.jpg">
+  <meta property="og:title" content="星桁 Star Truss｜航天机构工程师">
+  <meta property="og:description" content="太阳翼与姿控系统如何协同设计？我关注太阳翼减重过程中的姿控兼容性。">
+  <meta property="og:image" content="https://startruss.github.io/assets/solar-wing-cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="夏斌的工程主页，配折展太阳翼与根部连杆示意图">
+  <meta property="og:image:alt" content="星桁的工程主页，配折展太阳翼与根部连杆示意图">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=261213b">
+  <link rel="stylesheet" href="styles.css?v=261213c">
   <script defer src="main.js?v=261213b"></script>
 </head>
 <body id="top">
@@ -46,9 +46,9 @@
   <main id="content" class="shell sheet" tabindex="-1">
     <div class="hero">
       <div class="intro">
-        <p class="identity"><b>夏斌</b> <span lang="en">Bin Xia</span> <span class="role">航天机构工程师　/　上海</span></p>
-        <h1 id="hero-title">太阳翼如何可靠展开，<br>又能平稳锁定？</h1>
-        <p class="lead">我做空间展开机构设计，用动力学仿真和地面试验研究展开过程中的同步与冲击。</p>
+        <p class="identity">航天机构工程师　/　上海</p>
+        <h1 id="hero-title">太阳翼与姿控系统<br>如何协同设计？</h1>
+        <p class="lead">我做空间展开机构设计，也关注姿控兼容性。接下来想研究太阳翼减重时，如何匹配结构刚度与控制带宽，保持整星指向稳定。</p>
         <div class="actions"><a href="#featured">看代表项目 ↓</a><a href="#thinking">工程思考 ↓</a></div>
       </div>
       <figure class="drawing">
@@ -174,7 +174,7 @@
           <p class="tag">挠性太阳翼 / 视觉测量与模态辨识</p>
           <h3 id="solar-array-tracking-title">从视频里读出太阳翼的振动</h3>
           <p>翼面没有贴标记点，能从画面看出哪里在振动吗？我用光流法跟踪翼面纹理和角点，把多处像素位移画成曲线，再比较不同片段的频谱。</p>
-          <p>这段单目视频展示了跟踪过程。要得到结构的真实位移和模态参数，还需要几何标定、成像质量检查和独立验证。</p>
+          <p>图中的编号标出了单目视频里跟踪的特征点。要得到结构的真实位移和模态参数，还需要几何标定、成像质量检查和独立验证。</p>
           <details>
             <summary>三项合作研究分别验证了什么？</summary>
             <p>一项研究用双目视觉重建位移，在地面试验中得到 2.63% 的模态辨识误差。另一项先筛选曝光合适的图像，降低光照变化对辨识的影响。第三项用绝对节点坐标法建立挠性太阳翼模型，分析它的振动模态。</p>
@@ -182,10 +182,10 @@
         </div>
         <div class="media">
           <figure>
-              <video width="1280" height="720" controls playsinline preload="none" poster="assets/solar-array-tracking.webp" aria-label="太阳翼局部视频的无标记点跟踪" aria-describedby="solar-array-tracking-caption">
-                <source src="assets/solar-array-tracking.mp4" type="video/mp4">
-              </video>
-              <figcaption id="solar-array-tracking-caption"><span>跟踪演示</span>编号标出翼面上的自然特征点。 <a href="assets/solar-array-tracking.mp4" aria-label="单独打开太阳翼局部视频的无标记点跟踪视频">单独播放 ↗</a></figcaption>
+              <a class="zoom" href="assets/solar-array-tracking.webp" aria-label="放大查看太阳翼上的跟踪点">
+                <img src="assets/solar-array-tracking.webp" width="1280" height="720" loading="lazy" decoding="async" alt="太阳翼跟踪画面，翼面纹理和角点附近标有特征点编号">
+              </a>
+              <figcaption id="solar-array-tracking-caption"><span>跟踪截帧</span>太阳翼局部画面中的无标记点跟踪。</figcaption>
             </figure>
         </div>
         <ul class="papers" aria-label="合作论文">
@@ -278,7 +278,7 @@
           <p class="goal">我的长期目标是成为交付在轨太阳翼数量最多的机构工程师。</p>
         </div>
         <div class="bio">
-          <p class="tag">夏斌 / Bin Xia</p>
+          <p class="tag">工作与教育经历</p>
           <p>机构工程师 · 上海<br><a target="_blank" rel="noopener noreferrer" href="https://www.hongqing.tech/">上海蓝箭鸿擎空间科技有限公司 ↗</a></p>
           <p>哈尔滨工业大学 · 工学博士<br>航空宇航科学与技术 · 2026 年 9 月毕业</p>
         </div>
@@ -343,7 +343,7 @@
     </section>
   </main>
   <footer class="shell">
-    <p>© 2026 夏斌 · 星桁 <span>更新于 <time datetime="2026-12-13">2026.12.13</time></span></p>
+    <p>© 2026 星桁 <span>更新于 <time datetime="2026-12-13">2026.12.13</time></span></p>
     <a href="#top">回到顶部 ↑</a>
   </footer>
   <dialog id="viewer" aria-labelledby="description">
